@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projecto 2 - JavaScript - Contactos</title>
+
+    <meta name="description" content="Página sobre o Caso Prático 2 - Criação de Website com carregamento Dinâmico de conteúdo estático através de AJAX">
+    <meta name="author" content="António Bacelar">
+    <meta name="Keywords" content="JavaScrit, Prático, Testes">
+    <script src="https://kit.fontawesome.com/34f48b5b6c.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./style/style.css">
+    <script type="text/JavaScript" src="./javascript/validadores.JS"></script>
+   
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDf-0ih962DAmTGgyjceXquE0Da_45dBQM&callback=carregarmapa"></script>
+
+    <script type="text/javascript">
+        var mapa;
+        var mostrarDireccao;
+        var servicioRota= new google.maps.DirectionsService();
+        function carregarmapa() {
+            mostrarDireccao = new google.maps.DirectionsRenderer();
+        var ponto = new google.maps.LatLng(40.309541,-8.589092);
+        var opcoes = {
+            zoom: 7,
+            center: ponto,
+            mapTypeId: google.maps.MapTypeId.ROADMAP};
+            mapa = new google.maps.Map(document.getElementById("mapa"),opcoes);
+            mostrarDireccao.setMap(mapa);
+            mostrarDireccao.setPanel(document.getElementById("rota"));
+        }
+        function calcularRota() {
+            var partida = document.getElementById("partida").value;
+            var destino = new google.maps.LatLng(40.309541,-8.589092);
+
+            var opcoes = {
+                origin:partida,
+                destination:destino,
+                travelMode: google.maps.DirectionsTravelMode.DRIVING};
+
+                servicioRota.route(opcoes, function(response, status) {
+                    if (status == google.maps.DirectionsStatus.OK) {
+                        mostrarDireccao.setDirections(response);}
+                    });
+                }
+    </script>
+</head>
+
+<body onload="carregarmapa()">
+    <div class="navbar">
+        <a href="index.html">Sobre nós</a>
+        <a href="orcamento.html">Orçamento</a>
+        <a href="contactos.html">Contactos</a>
+    </div>
+
+    <div class="header">
+         <img class="imgcontactos" src="/images/ab-designs-contactos.png">
+        <p>Encontre-nos perto de si e descubra o serviço excecional que preparamos especialmente para si. A sua próxima grande experiência está apenas a um clique de distância!</p>
+    </div>
+    <hr>
+
+    <br>
+
+    <h2>Localização:</h2>
+        <label>Partida: </label><input class="selectDestino" id="partida" type="textbox" value="">
+        <label>Destino: </label><input class="selectDestino" id="destino" type="textbox" value="Outil" disabled>
+
+        <br>
+        <br>
+        
+        <input class="botaoGeo"type="button" value="Geolocalizar" onclick="calcularRota()">
+        <br>
+        <br>
+        
+        <div class="imgmapa">
+            <div id="mapa"></div>
+            <div id="rota"></div>
+        </div>
+    
+    <hr>
+
+    <form id="formulario" onsubmit="return validar()">
+        <h2>Preencha os campos para marcar uma reunião:</h2>
+  
+        <table>
+            <tr>
+                <td><h5>Nome:</h5></td>
+                <td>
+                    <input class="textbox" type="text" name="nome" id="nome" placeholder="O seu nome" required>
+                    <div id="erroNome" class="error">Por favor, preencha um nome válido apenas com letras.</div>
+                </td>
+            </tr>
+    <tr>
+      <td><h5>Apelido:</h5></td>
+      <td>
+        <input class="textbox" type="text" name="apelido" id="apelido" placeholder="O seu apelido" required>
+        <div id="erroApelido" class="error">Por favor, preencha um apelido válido apenas com letras.</div>
+      </td>
+    </tr>
+    <tr>
+      <td><h5>Telemóvel:</h5></td>
+      <td>
+        <input class="textbox" type="text" name="telemovel" id="telemovel" maxlength="15" placeholder="O seu número de telemóvel" required>
+        <div id="erroTelemovel" class="error">Por favor, preencha um telemóvel válido (9 a 15 dígitos).</div>
+      </td>
+    </tr>
+    <tr>
+      <td><h5>E-mail:</h5></td>
+      <td>
+        <input class="textbox" type="email" name="email" id="email" placeholder="O seu e-mail" required>
+        <div id="erroEmail" class="error">Por favor, preencha um e-mail válido.</div>
+      </td>
+    </tr>
+    <tr>
+      <td><h5>Data:</h5></td>
+      <td>
+        <input class="textbox" type="date" name="data" id="data" required>
+        <div id="erroData" class="error">Por favor, selecione uma data.</div>
+      </td>
+    </tr>
+    <tr>
+      <td><h5>Motivo:</h5></td>
+      <td>
+        <textarea rows="5" cols="40" name="motivo" id="motivo" placeholder="Introduza o motivo do pedido da reunião" required></textarea>
+        <div id="erroMotivo" class="error">Por favor, preencha o motivo do contacto.</div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2"><p>(*) Os campos marcados com asterisco são obrigatórios.</p></td>
+    </tr>
+  </table>
+  <br>
+  <input type="submit" class="enviar" value="ENVIAR" />
+  <input type="reset" class="apagar" value="APAGAR" />
+</form>
+
+    <div class="footer">
+        <h4>Outros contactos e informações:</h4>
+            <div class="outros">
+                <div class="contactos-abdesigns">
+                    <div id="telefone"> <i class="fas fa-phone"></i>
+                    <p class="contactos-texto"> +351 917942434<p>
+                    </div>
+                     <div id="mail">
+                    <a href="mailto:abdesigns@gmail.com" title="Clique para enviar e-mail"><i class="fas fa-envelope"></i></a> <p class="contactos-texto"> abdesigns@gmail.com<p>
+                    </div>
+                    <div id="morada"> <i class="fas fa-map-marker-alt"></i>
+                    <p class="contactos-texto"> Outil, Portugal<p>
+                     </div>
+                </div>
+            </div>
+    </div>
+
+</body>
+</html>

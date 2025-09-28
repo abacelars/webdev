@@ -1,0 +1,295 @@
+/*Definições gerais*/
+
+* {
+    text-align: center;
+}
+
+/*Página entrada*/
+
+.imglogo, .thinking-ahead, .imgcontactos {
+    width: 500px;
+}
+
+.textoapresentacao {
+    font-size: 1.1rem;
+}
+
+/* Definições da Lightbox  */
+
+.gallery a {
+      margin: 5px;
+      display: inline-block;
+    }
+    .gallery img {
+      width: 150px;
+      height: auto;
+      border: 4px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.3s;
+      margin:50px;
+    }
+
+    .gallery img:hover {
+      border-color: #007bff;
+    }
+
+    /* Navbar */
+
+    .navbar {
+        border: 1px solid #444444;
+        padding: 20px;
+        position:sticky;
+        top:10px;
+        background-color: white;
+        border-radius: 50px;
+        z-index: 1;
+    }
+
+    .navbar a {
+        text-decoration: none;
+        color: #444444;
+        padding: 50px;
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .navbar a:hover {
+        color: #007bff;
+        text-decoration: underline;
+    }
+
+    h2 {
+        color:  #007bff;
+        text-decoration: underline;
+        font-size: 25px;
+    }
+
+    .header {
+        margin-bottom: 100px;
+    }
+
+
+.redesnewsletter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #444444;
+    padding: 0 0 20px 0;
+    color: white;
+}
+
+.fa-brands, .fab {
+    color: white;
+    padding: 0 20px 0 0;
+    font-size: 30px;
+}
+
+.fa-brands:hover, .fab:hover {
+    color:  #007bff;;
+}
+
+#mail {
+    border-right: 1px solid #444444;
+    border-left: 1px solid #444444;
+}
+
+.fa-envelope {
+    color: #444444;
+}
+
+/* Botões */
+.botaoenviar, .emailenviar {
+    border-radius: 50px;
+    border: 2px solid #444444;
+    padding: 10px 15px;
+    width: 250px;
+    
+}
+
+.botaonoticias {
+    border-radius: 50px;
+    border: 2px solid #444444;
+    padding: 10px 15px;
+    width: 150px;
+}
+
+.botaoGeo, .enviar ,.apagar {
+    border-radius: 50px;
+    border: 2px solid #444444;
+    padding: 5px 15px;
+    width: 150px;
+}
+
+.botaoenviar:hover, .botaonoticias:hover, .botaoGeo:hover, .apagar:hover, .enviar:hover {
+    border: 2px solid  #007bff;;
+    background-color: #444444;
+    color: #0EA2DF;
+}
+
+.selectDestino {
+    border-radius: 50px;
+    border: 2px solid #444444;
+    padding: 5px 15px;
+}
+
+.boxorcamento {
+    border-radius: 50px;
+    border: 2px solid #444444;
+    padding: 5px 15px;
+}
+
+/* Definições da DIV footer */
+
+.footer {
+    border: 1px solid #444444;
+    margin-top: 50px;
+    border-radius: 50px;
+    font-size: 15px;
+}
+.contactos-abdesigns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1f;
+    padding-bottom: 20px;
+}
+
+#mapa {
+    width:500px;
+    height: 500px;
+}
+
+.container-rss {
+    display: grid;
+    grid-template-columns: 0.2fr 1fr 0.3fr;
+}
+
+#caixa {
+    width: 100%;
+    height: 220px;
+    overflow-y: auto;
+    border: 1px solid #444444;
+}
+
+.orcamento-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+
+.imgmapa {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+#mapa {
+  width: 500px;        
+  height: 500px;
+  border: 1px solid #ccc; 
+  border-radius: 20px;
+  display: inline;
+  margin: 2%;
+}
+
+#rota {
+  width: 500px;
+  height: 500px;  
+  overflow-y: auto; 
+  border: 1px solid #ccc;
+  border-radius: 20px;
+   display: inline;
+   margin: 2%;
+}
+
+table {
+    display: inline-block;
+}
+
+ .error {
+    color: red;
+    display: none;
+    font-size: 15px;
+  }
+
+  textarea, #data, #email, #telemovel, #apelido, #nome {
+    border-radius: 20px;
+    border: 2px solid #444444;
+    padding: 10px;
+  }
+
+@media (max-width: 600px) {
+    .imglogo, .thinking-ahead, .imgcontactos {
+        width: 400px;
+    }
+    .navbar a {
+        font-size: 1rem;
+        padding: 10px;
+    }
+    .container-rss {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 0.3fr 0.1fr 0.3fr;
+    }
+
+    .redesnewsletter {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .textoOrcamento {
+        font-size: 12px;
+    }
+
+    .orcamento-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 0.1fr 0.1fr 0.1fr;
+    }
+
+    .botaoGeo {
+    border-radius: 50px;
+    border: 2px solid #444444;
+    padding: 5px 10px;
+    width: 100px;
+}
+
+.selectDestino {
+    border-radius: 50px;
+    border: 2px solid #444444;
+    padding: 5px 15px;
+    width: 100px;
+}
+
+.imgmapa {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+}
+
+@media (min-width: 601px) and (max-width: 768px){
+    .navbar a {
+        font-size: 1rem;
+        padding: 10px;
+    }
+     .textoOrcamento {
+        font-size: 12px;
+    }
+
+    .orcamento-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 0.1fr 0.1fr 0.1fr;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 992px) { 
+    .orcamento-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 0.1fr 0.1fr 0.1fr;
+    }
+ }

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projecto 2 - JavaScript - Sobre Nós</title>
+
+    <meta name="description" content="Página sobre o Caso Prático 2 - Criação de Website com carregamento Dinâmico de conteúdo estático através de AJAX">
+    <meta name="author" content="António Bacelar">
+    <meta name="Keywords" content="JavaScrit, Prático, Testes">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./style/style.css">
+
+    <link href="./style/lightbox.min.css" rel="stylesheet" />
+
+    <script src="https://kit.fontawesome.com/34f48b5b6c.js" crossorigin="anonymous"></script>
+
+    <script type="text/javascript" src="./javascript/validadores.JS"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <script type="text/javascript">
+        
+        function carregar() {
+            var url = 'https://news.google.com/rss?hl=pt-PT&gl=PT&ceid=PT:pt-150';
+            $.ajax({
+                url: "https://api.rss2json.com/v1/api.json?rss_url=" + url,
+                type: 'GET',
+                success: function (data) {
+                    objeto_json = eval(data);
+                    // ler o conteúdo
+                    var frase = "";
+                    for (i = 0; i < objeto_json.items.length; i++)
+                    {
+                        frase = frase + "Título: <b>" + objeto_json.items[i].title + "</b><br/>";
+                        frase = frase + objeto_json.items[i].description + "<br/>";
+                    }
+                    $("#caixa").html(frase); },
+                error: function (xhr, status) {
+                    alert('Ocorreu um erro.');
+                }
+            });
+        }
+        
+        function fechar() {
+            $("#caixa").html("As notícias vão aparecer aqui...");
+        }
+    </script>
+
+</head>
+<body onload="alertaAposCarregar()">
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="/index.html">Sobre nós</a>
+            <a href="/orcamento.html">Orçamento</a>
+            <a href="/contactos.html">Contactos</a>
+        </nav>
+
+       
+        <div class="imgapresentacao">
+            <img class="imglogo" src="./images/abdesigns-logo.png" alt="" class="logoempresa">
+        </div>
+        
+        <div class="container-rss">
+            
+            <div class="noticias">
+                <button class="botaonoticias" onclick="carregar()">Abrir Notícias</button>
+                
+                <br>
+                <br>
+                
+                <button class="botaonoticias" onclick="fechar()">Fechar Notícias</button>
+            </div>
+
+            <div class="textoapresentacao">
+                <p>Na AB Designs acreditamos que cada projeto merece uma identidade digital única e memorável. Somos especializados em desenvolvimento de websites modernos, interfaces dinâmicas e soluções personalizadas, sempre com foco na experiência do utilizador e na performance.</p>
+            
+                <p>Combinamos design atrativo, funcionalidade eficiente e tecnologias de ponta para criar websites que não apenas representam marcas, mas também potenciam o seu crescimento online.</p>
+
+                <p>Oferecemos serviços que vão desde o desenvolvimento responsivo, à integração de mapas e formulários inteligentes, até soluções completas de gestão de conteúdos, sempre adaptadas às necessidades de cada cliente.</p>
+
+                <p>A nossa missão é transformar ideias em experiências digitais que inspiram confiança, geram impacto e aproximam negócios dos seus clientes.</p>
+            </div>
+           
+             <div id="caixa">
+                As notícias vão aparecer aqui...
+            </div>
+        </div>
+    </header>
+
+    <hr>
+
+    <main>
+        <h2>Portfólio</h2>
+        
+       <div class="gallery">
+            <a href="images/ab-designs-ecommerce.png" data-lightbox="grupo1" data-title="Exemplo de um website eCommerce. Aspecto moderno e simples para o utilizador.">
+                <img src="images/ab-designs-ecommerce.png" alt="Imagem 1" />
+            </a>
+
+            <a href="images/ab-designs-institucional.png" data-lightbox="grupo1" data-title="Exemplo de um website Institucional. Aspecto simples e organizado.">
+                <img src="images/ab-designs-institucional.png" alt="Imagem 2" />
+            </a>
+
+            <a href="images/ab-designs-portfolio.png" data-lightbox="grupo1" data-title="Exemplo de um website para Portfólio. Permite colocar toda a informação relevante.">
+                <img src="images/ab-designs-portfolio.png" alt="Imagem 3" />
+            </a>
+
+            <a href="images/ab-desings-portal.png" data-lightbox="grupo1" data-title="Exemplo de um site para Portal. Permite juntar diversas funcionalidades.">
+                <img src="images/ab-desings-portal.png" alt="Imagem 4" />
+            </a>
+        </div>
+    </main>
+
+
+    <div class="redesnewsletter">
+        <div class="newsletter">
+            <h4>Subscreva a nossa newsletter</h4>
+            <input class="emailenviar" type="email" value="Introduza o Seu Email">
+            <button class="botaoenviar" type="submit" value="Subscrever">Subscrever</button>
+        </div>
+
+        <div class="redessociais">
+            <h5>Siga-nos através:</h5>
+            <div class="redes-sociais">
+                <a href="" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="" target="_blank" title="Instagram"><i class="fab fa-instagram-square "></i></a>
+                <a href="" target="_blank" title="Twitter"><i class="fab fa-twitter-square"></i></a>
+                <a href="" target="_blank" title="Spotify"><i class="fa-brands fa-spotify"></i></a>
+            </div> 
+        </div>
+    </div>
+    
+    <div class="footer">
+        <h4>Outros contactos e informações:</h4>
+            <div class="outros">
+                <div class="contactos-abdesigns">
+                    <div id="telefone"> <i class="fas fa-phone"></i>
+                    <p class="contactos-texto"> +351 917942434<p>
+                    </div>
+                     <div id="mail">
+                    <a href="mailto:abdesigns@gmail.com" title="Clique para enviar e-mail"><i class="fas fa-envelope"></i></a> <p class="contactos-texto"> abdesigns@gmail.com<p>
+                    </div>
+                    <div id="morada"> <i class="fas fa-map-marker-alt"></i>
+                    <p class="contactos-texto"> Outil, Portugal<p>
+                     </div>
+                </div>
+            </div>
+    </div>
+    <script src="./javascript/lightbox-plus-jquery.min.js"></script>
+</body>
+</html>

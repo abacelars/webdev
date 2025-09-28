@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projecto 2 - JavaScript - Orçamento</title>
+
+    <meta name="description" content="Página sobre o Caso Prático 2 - Criação de Website com carregamento Dinâmico de conteúdo estático através de AJAX">
+    <meta name="author" content="António Bacelar">
+    <meta name="Keywords" content="JavaScrit, Prático, Testes">
+    <script src="https://kit.fontawesome.com/34f48b5b6c.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./style/style.css">
+    <script type="text/javascript" src="./javascript/validadores.JS"></script>
+    
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html">Sobre nós</a>
+        <a href="orcamento.html">Orçamento</a>
+        <a href="contactos.html">Contactos</a>
+    </div>
+
+    <div class="header">
+        <img class="thinking-ahead" src="./images/ab-designs-orcamento.png" alt="thinking ahead">
+        <p class="textoOrcamento">"Thinking about your budget is the first step to turning vision into reality with certainty."</p>
+    </div>
+
+    <br>
+    <hr>
+
+    <form name="orcamento" method="post" action="">
+        
+        <div class="orcamento-container">
+            
+            <div class="pedido-dados">
+            <h2>Preencha os seus dados:</h2>
+
+            <table>
+                <tr>
+                    <td><h4>Nome:</h4></td>
+                    <td><input class="boxorcamento" type="text" name="nome" placeholder="Introduza o seu nome" id="camponome" onchange="validarNome()" required></td>
+                </tr>
+
+                <tr>
+                    <td><h4>Apelido:</h4></td>
+                    <td><input class="boxorcamento" type="text" name="nome" placeholder="Introduza o seu apelido" id="campoapelido" onchange="validarApelido()" required></td>
+                </tr>
+
+                <tr>
+                    <td><h4>Telemóvel:</h4></td>
+                    <td><input class="boxorcamento" type="text" value="" placeholder="9XXXXXXXX" id="campotelemovel" onchange="validarTelemovel()" required></td>
+                </tr>
+            </table>
+        </div>
+
+    <div class="pedido-orcamento">
+
+    <h2>Pedido de orçamento:</h2>
+
+    <h4>Tipo de Página Web:</h4></label>
+        <select  id="tipoPagina" onchange="calcularOrcamento()">
+            <option selected>Tipo de Página Pretendida</option>
+            <option value="500">Blog</option>
+            <option value="2500">Portal</option>
+            <option value="2000">Portfólios</option>
+            <option value="3000">E-Commerce</option>
+            <option value="3500">Institucionais</option>
+            <option value="4000">Personalizado</option>
+        </select>
+
+    <br>
+    <br>
+
+    <h4>Prazo em Meses</h4>
+    <input class="boxorcamento" type="number" id="prazoMeses" placeholder="Meses" min="1" value="1" onchange="calcularOrcamento()">
+
+    <h4>Marque os separadores desejados:</h4>
+
+    <input type="checkbox" class="separador" value="400" id="quemsomos" onchange="calcularOrcamento()"> <label for="quemsomos">Quem Somos</label>
+
+    <br>
+    <br>
+
+    <input type="checkbox" class="separador" value="400" id="ondeestamos" onchange="calcularOrcamento()"> <label for="ondeestamos">Onde Estamos</label>
+    
+    <br>
+    <br>
+    
+    <input type="checkbox" class="separador" value="400" id="galeria" onchange="calcularOrcamento()"> <label for="galeria">Galeria de fotografias</label>
+    
+    <br>
+    <br>
+
+    <input type="checkbox" class="separador" value="400" id="ecommerce" onchange="calcularOrcamento()"> <label for="ecommerce">eCommerce</label>
+
+    <br>
+    <br>
+
+    <input type="checkbox" class="separador" value="400" id="gestao" onchange="calcularOrcamento()"> <label for="gestao">Gestão interna</label>
+
+    <br>
+    <br>
+
+    <input type="checkbox" class="separador" value="400" id="noticias" onchange="calcularOrcamento()"> <label for="noticias">Notícias</label>
+
+    <br>
+    <br>
+
+    <input type="checkbox" class="separador" value="400" id="redessociais" onchange="calcularOrcamento()"> <label for="redessociais">Redes Sociais</label>
+
+    <br>
+    <br>
+    
+    </div>
+
+    <div class="pedido-valor">
+
+        <h2>Orçamento estimado</h2>
+
+        <p>(É um valor meramente indicativo, pode sofrer alterações)</p>
+    
+        <input class="botaoenviar" type="text" id="orcamento" value="0 €" disabled>
+    </div>
+</div>
+</form>
+
+    <div class="footer">
+        <div class="outros">
+            <h5>Outros contactos e informações:</h5>
+                <div class="contactos-abdesigns">
+                    <div id="telefone"> <i class="fas fa-phone"></i>
+                    <p class="contactos-texto"> +351 917942434<p>
+                    </div>
+                     <div id="mail">
+                    <a href="mailto:abdesigns@gmail.com" title="Clique para enviar e-mail"><i class="fas fa-envelope"></i></a> <p class="contactos-texto"> abdesigns@gmail.com<p>
+                    </div>
+                    <div id="morada"> <i class="fas fa-map-marker-alt"></i>
+                    <p class="contactos-texto"> Outil, Portugal<p>
+                     </div>
+                </div>
+        </div>
+    </div>
+</body>
+</html>
